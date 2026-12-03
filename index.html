@@ -23,20 +23,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
 <style>
   :root {
-    --bg: #F3F4F5;
-    --surface: #FCFCFD;
-    --ink: #15171A;
-    --muted: #5A6069;
-    --line: #D5D9DE;
-    --red: #FF0019;
-    --red-ink: #D10019;
-    --btn: #D10019;
-    --btn-hover: #B30016;
-    --field: #D10019;
+    --bg: #F4F1EC;
+    --surface: #FBF9F6;
+    --ink: #17150F;
+    --muted: #5E5A53;
+    --line: #DAD5CD;
+    --red: #E0102A;
+    --red-ink: #B01220;
+    --btn: #B01220;
+    --btn-hover: #930E1A;
+    --field: #B01220;
     --field-ink: #FFFFFF;
-    --field-muted: #FFE3E6;
-    --chip: #15171A;
-    --thumb: #A7ADB5;
+    --field-muted: #F6DADD;
+    --chip: #17150F;
+    --thumb: #ADA79E;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --gutter: clamp(16px, 4vw, 48px);
@@ -47,26 +47,26 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #111316;
-      --surface: #181B1F;
-      --ink: #ECEEF0;
-      --muted: #9AA1AA;
-      --line: #2A2F35;
-      --red-ink: #FF3347;
-      --chip: #0B0C0E;
-      --thumb: #3A4048;
+      --bg: #141211;
+      --surface: #1C1A18;
+      --ink: #EEEAE4;
+      --muted: #A39D94;
+      --line: #2E2A26;
+      --red-ink: #F0475A;
+      --chip: #0E0D0C;
+      --thumb: #433E38;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #111316;
-    --surface: #181B1F;
-    --ink: #ECEEF0;
-    --muted: #9AA1AA;
-    --line: #2A2F35;
-    --red-ink: #FF3347;
-    --chip: #0B0C0E;
-    --thumb: #3A4048;
+    --bg: #141211;
+    --surface: #1C1A18;
+    --ink: #EEEAE4;
+    --muted: #A39D94;
+    --line: #2E2A26;
+    --red-ink: #F0475A;
+    --chip: #0E0D0C;
+    --thumb: #433E38;
     color-scheme: dark;
   }
 
@@ -346,11 +346,11 @@
   .btn-link .label { display: inline-block; transition: filter 200ms ease, opacity 200ms ease; }
   .btn-link.is-swapping .label { filter: blur(2px); opacity: 0.6; }
   .contact .address::selection { background: #FFFFFF; color: #B00016; }
-  .btn-invert { background: #FFFFFF; color: #B00016; }
+  .btn-invert { background: #FFFFFF; color: #B01220; }
   .btn-invert-quiet { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
   @media (hover: hover) and (pointer: fine) {
-    .btn-invert:hover { background: #FFE3E6; }
-    .btn-invert-quiet:hover { background: #FFFFFF; color: #B00016; }
+    .btn-invert:hover { background: #F6DADD; }
+    .btn-invert-quiet:hover { background: #FFFFFF; color: #B01220; }
   }
   .contact :focus-visible { outline-color: #FFFFFF; }
   .btn .label { display: inline-block; transition: filter 200ms ease, opacity 200ms ease; }
