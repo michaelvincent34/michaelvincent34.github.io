@@ -9,7 +9,7 @@
 <meta property="og:title" content="Michael Velasquez, sim racing driver">
 <meta property="og:description" content="Sim racing driver from the Philippines. Second in Asia with Team Philippines at the 2026 TGR Asia eSports GT Championship, and 7th in both esports grand finals at the Asia Pacific Motorsport Championship. Open to sponsorships.">
 <meta property="og:url" content="https://michaelvincent34.github.io/">
-<meta property="og:image" content="https://michaelvincent34.github.io/assets/og-image-2026-11.jpg">
+<meta property="og:image" content="https://michaelvincent34.github.io/assets/og-image-2026-12.jpg">
 <meta property="og:image:alt" content="Michael Velasquez in his team shirt beside his name, Team Philippines' second place at the TGR Asia eSports GT Championship in November 2026, his two 7th places at the Asia Pacific Motorsport Championship, and the words Open to sponsorships">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -669,6 +669,68 @@
     .hero-portrait .photo-credit { position: absolute; z-index: 2; right: var(--inset); bottom: 6px; margin: 0;
                                    font-size: 0.75rem; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
   }
+
+  /* ---------- Rev T (5 Dec 2026) ---------- */
+  .cal .where a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  @media (hover: hover) and (pointer: fine) { .cal .where a:hover { color: var(--red-ink); } }
+  #next-up .when { color: var(--red-ink); }
+  .press-kit { margin-top: 28px; }
+  .kit-note { margin: 0 0 14px; color: var(--muted); font-size: 0.9375rem; }
+  .bio { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  .bio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bio h4 { margin: 0; font-size: 0.9375rem; }
+  .bio p { margin: 6px 0 10px; font-size: 0.9375rem; line-height: 1.5; }
+  .kit-copy { font: inherit; font-weight: 700; font-size: 0.9375rem; background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer;
+    color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  @media (hover: hover) and (pointer: fine) { .kit-copy:hover { color: var(--red-ink); } }
+  .kit-files { list-style: none; margin: 6px 0 16px; padding: 0; }
+  .kit-files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .kit-files a { font-weight: 650; color: var(--ink); }
+  .kit-files .meta { color: var(--muted); font-size: 0.875rem; }
+  .kit-status { display: block; min-height: 1.4em; font-size: 0.9375rem; color: var(--muted); }
+  /* six photos stay in the collage */
+  .collage .ev-1 { grid-column: 1 / 8; }
+  .collage .ev-2 { grid-column: 9 / 13; margin-top: clamp(60px, 8vw, 120px); }
+  .collage .ev-4 { grid-column: 2 / 8; margin-top: clamp(32px, 4vw, 56px); }
+  .collage .shot-1 { grid-column: 8 / 13; margin-top: clamp(110px, 12vw, 190px); }
+  .collage .shot-2 { grid-column: 1 / 5; margin-top: clamp(40px, 5vw, 70px); }
+  .collage .shot-7 { grid-column: 6 / 12; margin-top: clamp(32px, 4vw, 56px); }
+  @media (max-width: 860px) {
+    .collage .ev-1, .collage .ev-4, .collage .shot-1, .collage .shot-7 { grid-column: 1 / 7; margin-top: 0; }
+    .collage .ev-2, .collage .shot-2 { grid-column: 2 / 6; margin-top: 0; }
+  }
+  .gallery { padding: clamp(24px, 3vw, 40px) var(--inset) 0; }
+  .photos-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; list-style: none;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .photos-more summary::-webkit-details-marker { display: none; }
+  .photos-more .less, .photos-more[open] .more { display: none; }
+  .photos-more[open] .less { display: inline; }
+  @media (hover: hover) and (pointer: fine) { .photos-more summary:hover { color: var(--red-ink); } }
+  .thumbs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .thumb { display: block; width: 100%; padding: 0; border: 0; background: var(--chip); cursor: zoom-in; }
+  .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (hover: hover) and (pointer: fine) { .thumb:hover img { opacity: 0.85; } }
+  .lightbox { max-width: min(1200px, 94vw); width: 100%; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+  .lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+  .lightbox figure { margin: 0; }
+  .lightbox img { display: block; width: 100%; height: auto; max-height: 76vh; object-fit: contain; background: var(--chip); }
+  .lightbox figcaption { padding: 10px 16px 0; }
+  .lightbox .where { display: block; font-weight: 600; }
+  .lightbox .league, .lightbox .credit { display: block; color: var(--muted); font-size: 0.9375rem; }
+  .lb-nav { display: flex; align-items: center; gap: 8px 16px; padding: 6px 16px 12px; flex-wrap: wrap; }
+  .lb-nav button { font: inherit; font-weight: 700; background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; color: var(--ink);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  @media (hover: hover) and (pointer: fine) { .lb-nav button:hover { color: var(--red-ink); } }
+  #lb-count { color: var(--muted); font-size: 0.9375rem; margin-right: auto; }
+  #lb-prev { order: -1; }
+  .sim-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -24px 0 clamp(28px, 4vw, 44px); }
+  .sim-filter button { font: inherit; font-size: 0.9375rem; font-weight: 650; min-height: 44px; padding: 0 14px; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .sim-filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .sim-filter button:hover { border-color: var(--ink); } }
+  .results.filtered .highlights { display: none; }
+  .results.filtered .older > summary { display: none; }
+  .filter-empty { color: var(--muted); }
 </style>
 <!-- PREVIEW-KEEP-END -->
 <script type="application/ld+json">
@@ -742,6 +804,12 @@
           <ol>
             <li><span class="when">15 Nov</span><span class="what">TGR Asia eSports GT Championship</span><span class="where">Team Philippines 2nd, and 8th of 15 drivers for Michael, in Kuala Lumpur, Malaysia.</span></li>
             <li><span class="when">24 and 25 Oct</span><span class="what">Asia Pacific Motorsport Championship</span><span class="where">7th in the grand finals of both Assetto Corsa and iRacing in Thailand.</span></li>
+          </ol>
+        </div>
+        <div class="cal-group" id="next-up">
+          <h2>Next up</h2>
+          <ol>
+            <li><span class="when" id="stream-when">Tuesdays</span><span class="what">Live stream at 7:30 PM, Philippine time</span><span class="where">On <a href="https://www.twitch.tv/michaelvelasquez34">Twitch</a>, <a href="https://www.youtube.com/@michael_velasquez34/live">YouTube</a> and <a href="https://www.tiktok.com/@michaelvelasquez34_/live">TikTok</a>.</span></li>
           </ol>
         </div>
       </div>
@@ -819,6 +887,26 @@
             <li><a href="https://tribune.net.ph/2025/10/04/top-40-sim-racers-gear-up-for-tgr-philippines-esports-gt-championship-finals">Top 40 sim racers gear up for TGR Philippines eSports GT Championship Finals</a><span class="meta">Daily Tribune, 4 October 2025</span></li>
           </ul>
         </details>
+        <details class="press-more press-kit" id="press-kit">
+          <summary><span class="more">Press kit: bios, photos and logo</span><span class="less">Hide the press kit</span></summary>
+          <p class="kit-note">For articles and posts. Copy a bio or download a photo.</p>
+          <div class="bio">
+            <div class="bio-head"><h4>Short bio</h4><button class="kit-copy" type="button" data-copy-from="bio-short">Copy</button></div>
+            <p id="bio-short">Michael Velasquez is a sim racing driver from the Philippines. In 2026 he raced for Team Philippines at the TGR Asia eSports GT Championship in Kuala Lumpur, where the team finished second, and at the Asia Pacific Motorsport Championship in Thailand.</p>
+          </div>
+          <div class="bio">
+            <div class="bio-head"><h4>Long bio</h4><button class="kit-copy" type="button" data-copy-from="bio-long">Copy</button></div>
+            <p id="bio-long">Michael Velasquez is a sim racing driver from the Philippines. He started in 2014 in rFactor and won his first championship in 2015. In 2024 he won three Pro-class championships in Filipino sim racing communities, two of them on a controller. In 2026 he finished second in the Sporting Class of the TGR Philippines eSports GT Championship and won Race 2 of the finals. He then raced for the Philippines twice abroad. At the Asia Pacific Motorsport Championship in Thailand he reached the grand final in both Assetto Corsa and iRacing and finished 7th in each. At the TGR Asia eSports GT Championship in Kuala Lumpur, Team Philippines finished second and he was fifth in Race 1, the best result of the Filipino drivers. He also coaches drivers one-on-one.</p>
+          </div>
+          <ul class="kit-files">
+            <li><a href="assets/press/michael-velasquez-portrait.jpg" download>Portrait</a><span class="meta">JPG, 900 × 1557</span></li>
+            <li><a href="assets/press/michael-velasquez-fuji-2026.jpg" download>Racing at Fuji, iRacing</a><span class="meta">JPG, 1920 × 1080</span></li>
+            <li><a href="assets/press/michael-velasquez-suzuka-2026.jpg" download>Racing at Suzuka, iRacing</a><span class="meta">JPG, 1920 × 1080</span></li>
+            <li><a href="assets/press/mve-simracing-logo.png" download>MVE SimRacing logo</a><span class="meta">PNG</span></li>
+          </ul>
+          <p class="kit-note">Photos from the TGR Asia finals are by All Is Amazing, so ask them before using one.</p>
+          <span class="kit-status" id="kit-status" role="status" aria-live="polite"></span>
+        </details>
       </div>
     </div>
   </section>
@@ -834,20 +922,10 @@
            alt="Michael smiling with a thumbs up in his rig during free practice">
       <figcaption><span class="where">Kuala Lumpur, 2026</span><span class="league">In the rig during free practice</span><span class="credit">Photo: All Is Amazing</span></figcaption>
     </figure>
-    <figure class="ev-3" data-speed="0">
-      <img src="assets/photos/tgr-asia/kl-team-rigs.jpg" width="1200" height="800" loading="lazy" decoding="async"
-           alt="The three Team Philippines drivers together at the rigs on finals day">
-      <figcaption><span class="where">Kuala Lumpur, 2026</span><span class="league">Team Philippines at the rigs on finals day</span><span class="credit">Photo: All Is Amazing</span></figcaption>
-    </figure>
     <figure class="ev-4" data-speed="0.1">
       <img src="assets/photos/tgr-asia/kl-racing.jpg" width="1200" height="800" loading="lazy" decoding="async"
            alt="Michael racing at his rig on finals day, the event screens lit red behind him">
       <figcaption><span class="where">Kuala Lumpur, 2026</span><span class="league">Racing on finals day</span><span class="credit">Photo: All Is Amazing</span></figcaption>
-    </figure>
-    <figure class="ev-5" data-speed="0">
-      <img src="assets/photos/tgr-asia/kl-handshake.jpg" width="1200" height="800" loading="lazy" decoding="async"
-           alt="Jaja Ishibashi in a white shirt shaking hands with the three Team Philippines drivers at the rigs on finals day">
-      <figcaption><span class="where">Kuala Lumpur, 2026</span><span class="league">Jaja Ishibashi with Team Philippines at the rigs</span><span class="credit">Photo: All Is Amazing</span></figcaption>
     </figure>
     <figure class="shot-1" data-speed="0">
       <img src="assets/photos/fuji-19.jpg" width="960" height="540" loading="lazy" decoding="async"
@@ -859,32 +937,39 @@
            alt="The number 34 Toyota GR Yaris kicking up dust on the dirt at Sardegna, the car he won Race 2 of the TGR Philippines finals in">
       <figcaption><span class="where">Sardegna, 2026</span><span class="league">TGR Philippines eSports GT Championship finals, <span class="nw">Gran Turismo 7</span></span></figcaption>
     </figure>
-    <figure class="shot-3" data-speed="0">
-      <img src="assets/photos/suzuka-19-chase.jpg" width="960" height="540" loading="lazy" decoding="async"
-           alt="The number 19 Porsche chasing two Cup cars past the Ferris wheel at Suzuka">
-      <figcaption><span class="where">Suzuka, 2026</span><span class="league">Porsche Esports Supercup Asia-Pacific, <span class="nw">iRacing</span></span></figcaption>
-    </figure>
-    <figure class="shot-4" data-speed="0.1">
-      <img src="assets/photos/liveries/48-porsche-rsr-2024.jpg" width="800" height="600" loading="lazy" decoding="async"
-           alt="The number 48 Track Esports Porsche 911 RSR in yellow at Watkins Glen in the rain, Porsche GT Cup on Assetto Corsa">
-      <figcaption><span class="where">Watkins Glen, 2024</span><span class="league">Porsche GT Cup with Track Esports, <span class="nw">Assetto Corsa</span></span></figcaption>
-    </figure>
-    <figure class="shot-5" data-speed="0">
-      <img src="assets/photos/adelaide-19-night.jpg" width="960" height="540" loading="lazy" decoding="async"
-           alt="The number 19 Porsche with its headlights on at the Adelaide street circuit, a grandstand behind it">
-      <figcaption><span class="where">Adelaide, 2026</span><span class="league">Porsche Esports Supercup Asia-Pacific, <span class="nw">iRacing</span></span></figcaption>
-    </figure>
-    <figure class="shot-6" data-speed="0.06">
-      <img src="assets/photos/liveries/27-gr86-2026.jpg" width="800" height="600" loading="lazy" decoding="async"
-           alt="The number 27 Toyota GR86 in silver with a red GR logo at Laguna Seca, TGR Philippines online qualifiers on Gran Turismo 7">
-      <figcaption><span class="where">Laguna Seca, 2026</span><span class="league">TGR Philippines online qualifiers, <span class="nw">Gran Turismo 7</span></span></figcaption>
-    </figure>
     <figure class="shot-7" data-speed="0.1">
       <img src="assets/photos/watkins-296-dusk.jpg" width="960" height="540" loading="lazy" decoding="async"
            alt="The number 21 Ferrari 296 GT3 in Legion of Racers colours at Watkins Glen at dusk, eRacingGP Endurance Edition on Assetto Corsa Competizione">
       <figcaption><span class="where">Watkins Glen, 2026</span><span class="league">eRacingGP Endurance Edition, <span class="nw">Assetto Corsa Competizione</span></span></figcaption>
     </figure>
   </section>
+
+  <section class="gallery" aria-label="More photos">
+    <details class="photos-more">
+      <summary><span class="more">More photos (15)</span><span class="less">Fewer photos</span></summary>
+      <ul class="thumbs">
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/fuji-19-crash.jpg" data-w="1600" data-h="900" data-where="Fuji, 2026" data-what="Porsche Esports Supercup Asia-Pacific, iRacing" data-credit=""><img src="assets/photos/gallery/fuji-19-crash-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The number 19 Porsche 911 GT3 Cup getting past as a red Cup car flips into the air at Fuji"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/adelaide-19-jump.jpg" data-w="802" data-h="532" data-where="Adelaide, 2026" data-what="Porsche 911 GT3 Cup, iRacing" data-credit=""><img src="assets/photos/gallery/adelaide-19-jump-thumb.jpg" width="640" height="425" loading="lazy" decoding="async" alt="The number 19 Porsche with its headlights on, lifting a wheel over a kerb on the Adelaide street circuit"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/apmc-m4-livery.jpg" data-w="1184" data-h="561" data-where="Philippine team livery, 2026" data-what="Asia Pacific Motorsport Championship, Assetto Corsa" data-credit=""><img src="assets/photos/gallery/apmc-m4-livery-thumb.jpg" width="640" height="303" loading="lazy" decoding="async" alt="The number 34 BMW M4 GT3 in the blue, white and red Philippine team livery"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/apmc-f4-livery.jpg" data-w="1461" data-h="912" data-where="Philippine team livery, 2026" data-what="Asia Pacific Motorsport Championship, iRacing" data-credit=""><img src="assets/photos/gallery/apmc-f4-livery-thumb.jpg" width="640" height="400" loading="lazy" decoding="async" alt="A Formula 4 car in the navy, white and red Philippine team livery"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/f4-battle-2026.jpg" data-w="1600" data-h="900" data-where="Formula 4, 2026" data-what="iRacing" data-credit=""><img src="assets/photos/gallery/f4-battle-2026-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="His Formula 4 car side by side with two others through a corner"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/porsche-963-2026.jpg" data-w="1600" data-h="900" data-where="Porsche 963 GTP, 2026" data-what="iRacing" data-credit=""><img src="assets/photos/gallery/porsche-963-2026-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The Porsche 963 GTP prototype in white and purple on a wide corner"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/cup-pack-2026.jpg" data-w="1600" data-h="900" data-where="Porsche 911 GT3 Cup, 2026" data-what="iRacing" data-credit=""><img src="assets/photos/gallery/cup-pack-2026-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="His Porsche 911 GT3 Cup in a pack of Cup cars through a corner"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/tgr-asia/kl-team-rigs.jpg" data-w="1200" data-h="800" data-where="Kuala Lumpur, 2026" data-what="Team Philippines at the rigs on finals day" data-credit="Photo: All Is Amazing"><img src="assets/photos/gallery/kl-team-rigs-thumb.jpg" width="640" height="427" loading="lazy" decoding="async" alt="The three Team Philippines drivers together at the rigs on finals day"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/tgr-asia/kl-handshake.jpg" data-w="1200" data-h="800" data-where="Kuala Lumpur, 2026" data-what="Jaja Ishibashi with Team Philippines at the rigs" data-credit="Photo: All Is Amazing"><img src="assets/photos/gallery/kl-handshake-thumb.jpg" width="640" height="427" loading="lazy" decoding="async" alt="Jaja Ishibashi in a white shirt shaking hands with the three Team Philippines drivers at the rigs on finals day"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/suzuka-19-chase.jpg" data-w="960" data-h="540" data-where="Suzuka, 2026" data-what="Porsche Esports Supercup Asia-Pacific, iRacing" data-credit=""><img src="assets/photos/gallery/suzuka-19-chase-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The number 19 Porsche chasing two Cup cars past the Ferris wheel at Suzuka"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/adelaide-19-night.jpg" data-w="960" data-h="540" data-where="Adelaide, 2026" data-what="Porsche Esports Supercup Asia-Pacific, iRacing" data-credit=""><img src="assets/photos/gallery/adelaide-19-night-thumb.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The number 19 Porsche with its headlights on at the Adelaide street circuit, a grandstand behind it"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/liveries/27-gr86-2026.jpg" data-w="800" data-h="600" data-where="Laguna Seca, 2026" data-what="TGR Philippines online qualifiers, Gran Turismo 7" data-credit=""><img src="assets/photos/gallery/gr86-2026-thumb.jpg" width="640" height="480" loading="lazy" decoding="async" alt="The number 27 Toyota GR86 in silver with a red GR logo at Laguna Seca"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/spa-m4-2025.jpg" data-w="1600" data-h="925" data-where="BMW M4 GT3, 2025" data-what="Racing in a pack of M4s" data-credit=""><img src="assets/photos/gallery/spa-m4-2025-thumb.jpg" width="640" height="370" loading="lazy" decoding="async" alt="Three BMW M4 GT3s nose to tail through a corner"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/gallery/mx5-mve-2025.jpg" data-w="838" data-h="564" data-where="MVE colours, 2025" data-what="Mazda MX-5 Cup" data-credit=""><img src="assets/photos/gallery/mx5-mve-2025-thumb.jpg" width="640" height="431" loading="lazy" decoding="async" alt="The number 14 Mazda MX-5 in red MVE SimRacing colours"></button></li>
+        <li><button class="thumb" type="button" data-full="assets/photos/liveries/48-porsche-rsr-2024.jpg" data-w="800" data-h="600" data-where="Watkins Glen, 2024" data-what="Porsche GT Cup with Track Esports, Assetto Corsa" data-credit=""><img src="assets/photos/gallery/porsche-rsr-2024-thumb.jpg" width="640" height="480" loading="lazy" decoding="async" alt="The number 48 Track Esports Porsche 911 RSR in yellow at Watkins Glen in the rain"></button></li>
+      </ul>
+    </details>
+  </section>
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <figure><img id="lb-img" src="assets/photos/gallery/fuji-19-crash.jpg" loading="lazy" alt=""><figcaption><span class="where" id="lb-where"></span><span class="league" id="lb-what"></span><span class="credit" id="lb-credit"></span></figcaption></figure>
+    <div class="lb-nav"><button type="button" id="lb-prev">Previous</button><span id="lb-count"></span><button type="button" id="lb-next">Next</button><button type="button" id="lb-close">Close</button></div>
+  </dialog>
 
   <section class="season" id="season" aria-labelledby="season-title">
     <div class="season-copy">
@@ -926,6 +1011,14 @@
     <div class="results-head">
       <h2 id="results-title">Results since 2015</h2>
     </div>
+    <div class="sim-filter" role="group" aria-label="Show results from one game">
+      <button type="button" aria-pressed="true" data-sim="">All</button>
+      <button type="button" aria-pressed="false" data-sim="iracing">iRacing</button>
+      <button type="button" aria-pressed="false" data-sim="ac">Assetto Corsa</button>
+      <button type="button" aria-pressed="false" data-sim="acc">Assetto Corsa Competizione</button>
+      <button type="button" aria-pressed="false" data-sim="gt7">Gran Turismo 7</button>
+      <button type="button" aria-pressed="false" data-sim="lmu">Le Mans Ultimate</button>
+    </div>
 
     <ol class="highlights" aria-label="Highlights">
       <li>
@@ -957,55 +1050,55 @@
     <div class="year">
       <h3 class="year-label">2026</h3>
       <ul class="entries">
-        <li class="entry"><span class="res">P2</span><span class="ev">TGR Asia eSports GT Championship, team championship</span><span class="meta">Team Philippines in Kuala Lumpur, 15 November, with Michael 8th of 15 in the drivers' championship</span></li>
-        <li class="entry"><span class="res">P7</span><span class="ev">Asia Pacific Motorsport Championship, Assetto Corsa grand final</span><span class="meta">Thailand, 24 October, for the Philippine team</span></li>
-        <li class="entry"><span class="res">P7</span><span class="ev">Asia Pacific Motorsport Championship, iRacing grand final</span><span class="meta">Thailand, 25 October, for the Philippine team</span></li>
-        <li class="entry win"><span class="res">P1</span><span class="ev">AAP National Esports Championship, Circuit round 1</span><span class="meta">Pro class, Le Mans Ultimate</span></li>
-        <li class="entry win"><span class="res">P1</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 2</span><span class="meta">GR Yaris on dirt at Sardegna, led all 10 laps</span></li>
-        <li class="entry"><span class="res">P2</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship</span><span class="meta">Sporting Class, Gran Turismo 7, third highest scorer across both classes</span></li>
-        <li class="entry"><span class="res">P2</span><span class="ev">eRacingGP Endurance Edition</span><span class="meta">Pro class, Ferrari 296 GT3</span></li>
-        <li class="entry"><span class="res">Qualifier</span><span class="ev">Porsche Esports Supercup, <span class="nw">Asia-Pacific</span></span><span class="meta">Live on the iRacing broadcast</span></li>
-        <li class="entry"><span class="res">Qualifier</span><span class="ev">Ferrari Esports, <span class="nw">Asia-Pacific</span></span></li>
-      </ul>
-    </div>
-
-    <div class="year">
-      <h3 class="year-label">2025</h3>
-      <ul class="entries">
-        <li class="entry win"><span class="res">P1</span><span class="ev">ZigWheels Ignition Z, Monza Barcade</span><span class="meta"><a href="https://www.zigwheels.ph/car-news/zigwheels-phs-premiere-ignition-z-sim-racing-event-a-huge-success">Zigwheels PH report</a></span></li>
-        <li class="entry win"><span class="res">P1</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 3</span><span class="meta">GR010 Hybrid at Spa, won on the last lap. <a href="https://www.topgear.com.ph/news/racing-news/toyota-esports-gt-championship-ph-2025-winners-a2578-20251027">Top Gear Philippines report</a></span></li>
-        <li class="entry"><span class="res">P4</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship</span><span class="meta">Grand final, half a point off third</span></li>
+        <li class="entry" data-sim="gt7"><span class="res">P2</span><span class="ev">TGR Asia eSports GT Championship, team championship</span><span class="meta">Team Philippines in Kuala Lumpur, 15 November, with Michael 8th of 15 in the drivers' championship</span></li>
+        <li class="entry" data-sim="ac"><span class="res">P7</span><span class="ev">Asia Pacific Motorsport Championship, Assetto Corsa grand final</span><span class="meta">Thailand, 24 October, for the Philippine team</span></li>
+        <li class="entry" data-sim="iracing"><span class="res">P7</span><span class="ev">Asia Pacific Motorsport Championship, iRacing grand final</span><span class="meta">Thailand, 25 October, for the Philippine team</span></li>
+        <li class="entry win" data-sim="lmu"><span class="res">P1</span><span class="ev">AAP National Esports Championship, Circuit round 1</span><span class="meta">Pro class, Le Mans Ultimate</span></li>
+        <li class="entry win" data-sim="gt7"><span class="res">P1</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 2</span><span class="meta">GR Yaris on dirt at Sardegna, led all 10 laps</span></li>
+        <li class="entry" data-sim="gt7"><span class="res">P2</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship</span><span class="meta">Sporting Class, Gran Turismo 7, third highest scorer across both classes</span></li>
+        <li class="entry" data-sim="acc"><span class="res">P2</span><span class="ev">eRacingGP Endurance Edition</span><span class="meta">Pro class, Ferrari 296 GT3</span></li>
+        <li class="entry" data-sim="iracing"><span class="res">Qualifier</span><span class="ev">Porsche Esports Supercup, <span class="nw">Asia-Pacific</span></span><span class="meta">Live on the iRacing broadcast</span></li>
+        <li class="entry" data-sim=""><span class="res">Qualifier</span><span class="ev">Ferrari Esports, <span class="nw">Asia-Pacific</span></span></li>
       </ul>
     </div>
 
     <details class="older">
       <summary><span class="more">Show all years</span><span class="less">Show fewer years</span></summary>
     <div class="year">
+      <h3 class="year-label">2025</h3>
+      <ul class="entries">
+        <li class="entry win" data-sim=""><span class="res">P1</span><span class="ev">ZigWheels Ignition Z, Monza Barcade</span><span class="meta"><a href="https://www.zigwheels.ph/car-news/zigwheels-phs-premiere-ignition-z-sim-racing-event-a-huge-success">Zigwheels PH report</a></span></li>
+        <li class="entry win" data-sim="gt7"><span class="res">P1</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 3</span><span class="meta">GR010 Hybrid at Spa, won on the last lap. <a href="https://www.topgear.com.ph/news/racing-news/toyota-esports-gt-championship-ph-2025-winners-a2578-20251027">Top Gear Philippines report</a></span></li>
+        <li class="entry" data-sim="gt7"><span class="res">P4</span><span class="ev">Toyota GAZOO Racing Philippines eSports GT Championship</span><span class="meta">Grand final, half a point off third</span></li>
+      </ul>
+    </div>
+
+    <div class="year">
       <h3 class="year-label">2024</h3>
       <ul class="entries">
-        <li class="entry win"><span class="res">Champion</span><span class="ev">SimRacingPH SUPERCUP GR86xVVTI</span><span class="meta">Pro class</span></li>
-        <li class="entry win"><span class="res">Champion</span><span class="ev">SimRacingPH BTCC</span><span class="meta">Pro class, on a controller</span></li>
-        <li class="entry win"><span class="res">Champion</span><span class="ev">D4 Graffixx Radical Series</span><span class="meta">Pro class, on a controller</span></li>
-        <li class="entry"><span class="res">P2</span><span class="ev">SimRacingPH GR86 Cup</span><span class="meta">Pro class</span></li>
-        <li class="entry"><span class="res">P2</span><span class="ev">PGDX Sim Racing Championship</span><span class="meta">Overall</span></li>
-        <li class="entry"><span class="res">P2</span><span class="ev">AAP Digital Rally Championship</span><span class="meta">AM class</span></li>
-        <li class="entry"><span class="res">P3</span><span class="ev">SimRacingPH VTEC Cup</span><span class="meta">Pro class, on a controller</span></li>
+        <li class="entry win" data-sim=""><span class="res">Champion</span><span class="ev">SimRacingPH SUPERCUP GR86xVVTI</span><span class="meta">Pro class</span></li>
+        <li class="entry win" data-sim=""><span class="res">Champion</span><span class="ev">SimRacingPH BTCC</span><span class="meta">Pro class, on a controller</span></li>
+        <li class="entry win" data-sim=""><span class="res">Champion</span><span class="ev">D4 Graffixx Radical Series</span><span class="meta">Pro class, on a controller</span></li>
+        <li class="entry" data-sim=""><span class="res">P2</span><span class="ev">SimRacingPH GR86 Cup</span><span class="meta">Pro class</span></li>
+        <li class="entry" data-sim=""><span class="res">P2</span><span class="ev">PGDX Sim Racing Championship</span><span class="meta">Overall</span></li>
+        <li class="entry" data-sim=""><span class="res">P2</span><span class="ev">AAP Digital Rally Championship</span><span class="meta">AM class</span></li>
+        <li class="entry" data-sim=""><span class="res">P3</span><span class="ev">SimRacingPH VTEC Cup</span><span class="meta">Pro class, on a controller</span></li>
       </ul>
     </div>
 
     <div class="year">
       <h3 class="year-label">2023</h3>
       <ul class="entries">
-        <li class="entry"><span class="res">P7</span><span class="ev">Permobil Donington Park 8 Hours</span><span class="meta">Pro-Am</span></li>
-        <li class="entry"><span class="res">P10</span><span class="ev">Permobil Imola 10 Hours</span><span class="meta">Pro-Am</span></li>
-        <li class="entry"><span class="res">P8</span><span class="ev">Logitech G Challenge</span><span class="meta">Split 4, 2022-23 season</span></li>
+        <li class="entry" data-sim=""><span class="res">P7</span><span class="ev">Permobil Donington Park 8 Hours</span><span class="meta">Pro-Am</span></li>
+        <li class="entry" data-sim=""><span class="res">P10</span><span class="ev">Permobil Imola 10 Hours</span><span class="meta">Pro-Am</span></li>
+        <li class="entry" data-sim="iracing"><span class="res">P8</span><span class="ev">Logitech G Challenge</span><span class="meta">Split 4, 2022-23 season</span></li>
       </ul>
     </div>
 
     <div class="year">
       <h3 class="year-label">2015</h3>
       <ul class="entries">
-        <li class="entry win"><span class="res">Champion</span><span class="ev">Bravo rFactor F1 League, Season 1</span><span class="meta">On a gamepad</span></li>
+        <li class="entry win" data-sim="rfactor"><span class="res">Champion</span><span class="ev">Bravo rFactor F1 League, Season 1</span><span class="meta">On a Logitech Wingman Formula Force GP wheel</span></li>
       </ul>
     </div>
     </details>
@@ -1037,7 +1130,7 @@
         <p class="meta">Sessions are ₱400 an hour. To book one, message me on Facebook or send an email. Sessions happen on my Discord server, which you can join any time.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://m.me/MVESimRacing">Message on Facebook</a>
-          <a class="btn btn-quiet" href="mailto:mvesimracing@gmail.com?subject=Coaching">Email me</a>
+          <a class="btn btn-quiet" href="mailto:mvesimracing@gmail.com?subject=Coaching&amp;body=Sim%3A%20%0D%0ACar%3A%20%0D%0ATrack%3A%20%0D%0ABest%20lap%20time%3A%20%0D%0A">Email me</a>
           <a class="btn btn-quiet" href="https://discord.gg/EuQDgsps2e">Join the Discord</a>
         </div>
       </div>
@@ -1069,7 +1162,7 @@
       <div class="spec-group">
         <h3>PC</h3>
         <dl>
-          <div><dt>Processor</dt><dd>AMD Ryzen 5 5600</dd></div>
+          <div><dt>Processor</dt><dd>AMD Ryzen 7 5600X3D</dd></div>
           <div><dt>Graphics</dt><dd>AMD Radeon RX 9060 XT, 16&nbsp;GB</dd></div>
           <div><dt>Memory</dt><dd>32&nbsp;GB DDR4</dd></div>
           <div><dt>Storage</dt><dd>1&nbsp;TB SSD, 240&nbsp;GB SATA SSDs</dd></div>
@@ -1131,7 +1224,7 @@
           <p>One-on-one sessions on Discord are ₱400 an hour. To book one, message me or send an email.</p>
           <div class="actions contact-actions">
             <a class="btn btn-invert" href="https://m.me/MVESimRacing">Message on Facebook</a>
-            <a class="btn btn-invert-quiet" href="mailto:mvesimracing@gmail.com?subject=Coaching">Email about coaching</a>
+            <a class="btn btn-invert-quiet" href="mailto:mvesimracing@gmail.com?subject=Coaching&amp;body=Sim%3A%20%0D%0ACar%3A%20%0D%0ATrack%3A%20%0D%0ABest%20lap%20time%3A%20%0D%0A">Email about coaching</a>
             <a class="btn btn-invert-quiet" href="https://discord.gg/EuQDgsps2e">Join the Discord</a>
           </div>
         </div>
@@ -1348,5 +1441,91 @@
 <!-- Metricool -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"8e8a4f027570110a82584b06bd15f89d"})});</script>
 <!-- BODY-END -->
+<script>
+(function () {
+  // the weekly stream: Tuesdays 7:30 PM Philippine time (UTC+8); skipped Tuesdays go in SKIP
+  var SKIP = ["2026-12-29"];
+  var when = document.getElementById("stream-when");
+  if (!when) return;
+  var ph = new Date(Date.now() + 8 * 3600000);              // Philippine clock, read with getUTC*
+  var DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  for (var i = 0; i < 21; i++) {
+    var d = new Date(Date.UTC(ph.getUTCFullYear(), ph.getUTCMonth(), ph.getUTCDate() + i));
+    if (d.getUTCDay() !== 2 || SKIP.indexOf(iso(d)) !== -1) continue;
+    if (i === 0 && ph.getUTCHours() >= 22) continue;        // tonight's stream is over
+    when.textContent = i === 0 ? "Tonight" : i === 1 ? "Tomorrow" : DAY[2] + " " + d.getUTCDate() + " " + MON[d.getUTCMonth()];
+    return;
+  }
+})();
+</script>
+<script>
+(function () {
+  var status = document.getElementById("kit-status");
+  [].slice.call(document.querySelectorAll(".kit-copy")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy-from")).textContent;
+      var name = btn.parentNode.querySelector("h4").textContent.toLowerCase();
+      function say(msg) { if (status) status.textContent = msg; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say("The " + name + " is copied."); },
+                                                 function () { say("Copying didn't work here. Select the text and copy it instead."); });
+      } else { say("Copying didn't work here. Select the text and copy it instead."); }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById("lightbox");
+  if (!box || !box.showModal) return;
+  var thumbs = [].slice.call(document.querySelectorAll(".thumb"));
+  var img = document.getElementById("lb-img"), at = 0;
+  function show(i) {
+    at = (i + thumbs.length) % thumbs.length;
+    var t = thumbs[at];
+    img.src = t.getAttribute("data-full");
+    img.width = +t.getAttribute("data-w"); img.height = +t.getAttribute("data-h");
+    img.alt = t.querySelector("img").alt;
+    document.getElementById("lb-where").textContent = t.getAttribute("data-where");
+    document.getElementById("lb-what").textContent = t.getAttribute("data-what");
+    document.getElementById("lb-credit").textContent = t.getAttribute("data-credit");
+    document.getElementById("lb-count").textContent = (at + 1) + " of " + thumbs.length;
+  }
+  thumbs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); box.showModal(); }); });
+  document.getElementById("lb-prev").addEventListener("click", function () { show(at - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { show(at + 1); });
+  document.getElementById("lb-close").addEventListener("click", function () { box.close(); });
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") show(at + 1);
+    if (e.key === "ArrowLeft") show(at - 1);
+  });
+  box.addEventListener("close", function () { if (thumbs[at]) thumbs[at].focus(); });
+})();
+</script>
+<script>
+(function () {
+  var section = document.getElementById("results");
+  var buttons = [].slice.call(document.querySelectorAll(".sim-filter button"));
+  if (!section || !buttons.length) return;
+  var older = section.querySelector(".older"), wasOpen = older && older.open;
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sim = b.getAttribute("data-sim");
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      section.classList.toggle("filtered", !!sim);
+      if (older) { if (sim) { wasOpen = wasOpen || older.open; older.open = true; } else { older.open = wasOpen; } }
+      [].slice.call(section.querySelectorAll(".entry")).forEach(function (li) {
+        li.hidden = !!sim && li.getAttribute("data-sim") !== sim;
+      });
+      [].slice.call(section.querySelectorAll(".year")).forEach(function (y) {
+        y.hidden = !y.querySelector(".entry:not([hidden])");
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
