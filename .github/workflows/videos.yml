@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 22,4,10,16 * * *"   # about 6 AM, 12 PM, 6 PM and 12 AM Philippine time (off the busy :00)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/videos.yml"
+      - ".github/scripts/**"
 
 permissions:
   contents: write
