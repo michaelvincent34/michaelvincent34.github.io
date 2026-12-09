@@ -731,6 +731,35 @@
   .results.filtered .highlights { display: none; }
   .results.filtered .older > summary { display: none; }
   .filter-empty { color: var(--muted); }
+
+  .videos { padding-top: clamp(40px, 6vw, 72px); }
+  .videos h3 { font-size: 1.375rem; margin: 0 0 14px; }
+  .vid-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .vid-tabs button { font: inherit; font-size: 0.9375rem; font-weight: 650; min-height: 44px; padding: 0 14px; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .vid-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .vid-tabs button:hover { border-color: var(--ink); } }
+  .vid-panel[hidden] { display: none; }
+  .vid-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: var(--cols); align-items: start; }
+  .vid a { display: grid; gap: 4px; text-decoration: none; color: var(--ink); }
+  .vid-thumb { position: relative; display: block; background: var(--chip); margin-bottom: 6px; }
+  .vid-thumb img { width: 100%; object-fit: cover; }
+  .vid-wide .vid-thumb img { aspect-ratio: 16 / 9; }
+  .vid-short .vid-thumb img { aspect-ratio: 9 / 16; }
+  .vid .play { position: absolute; left: 10px; bottom: 10px; width: 36px; height: 36px; background: var(--btn); }
+  .vid .play::after { content: ""; position: absolute; left: 14px; top: 11px; border-left: 11px solid #FFFFFF; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .vid-title { font-weight: 700; line-height: 1.25; }
+  .vid-meta { color: var(--muted); font-size: 0.9375rem; }
+  .vid-all { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--ink); text-underline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .vid a:hover .vid-title, .vid-all:hover { color: var(--red-ink); } }
+  @media (max-width: 1000px) { .vid-row { gap: 14px; } .vid-title { font-size: 0.9375rem; } }
+  @media (max-width: 760px) {
+    .vid-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    .vid-wide { grid-column: 1 / -1; }
+    .vid-short { grid-column: span 1; }
+    .vid-extra { display: none; }
+    .vid-title { font-size: 0.9375rem; }
+  }
 </style>
 <!-- PREVIEW-KEEP-END -->
 <script type="application/ld+json">
@@ -809,7 +838,7 @@
         <div class="cal-group" id="next-up">
           <h2>Next up</h2>
           <ol>
-            <li><span class="when" id="stream-when">Tuesdays</span><span class="what">Live stream at 7:30 PM, Philippine time</span><span class="where">On <a href="https://www.twitch.tv/michaelvelasquez34">Twitch</a>, <a href="https://www.youtube.com/@michaelvelasquez34/live">YouTube</a> and <a href="https://www.tiktok.com/@michaelvelasquez34_/live">TikTok</a>.</span></li>
+            <li><span class="when" id="stream-when">Tuesdays and Fridays</span><span class="what" id="stream-what">Live stream at 7:30 PM, Philippine time</span><span class="where">On <a href="https://www.twitch.tv/michaelvelasquez34">Twitch</a>, <a href="https://www.youtube.com/@michaelvelasquez34/live">YouTube</a> and <a href="https://www.tiktok.com/@michaelvelasquez34_/live">TikTok</a>.</span></li>
           </ol>
         </div>
       </div>
@@ -1205,6 +1234,15 @@
         </ul>
       </div>
     </div>
+    <div class="wrap videos" id="videos">
+      <h3>Videos</h3>
+      <!-- videos:start -->
+<div class="vid-tabs" role="group" aria-label="Kind of video"><button type="button" data-cat="streams" aria-pressed="true">Live streams</button><button type="button" data-cat="tutorials" aria-pressed="false">Tutorials</button><button type="button" data-cat="highlights" aria-pressed="false">Race moments</button></div>
+<div class="vid-panel" data-cat="streams"><ul class="vid-row" style="--cols: minmax(0, 16fr) minmax(0, 16fr) minmax(0, 16fr)"><li class="vid vid-wide"><a href="https://www.youtube.com/watch?v=K4VhCDL0APg"><span class="vid-thumb"><img src="assets/photos/videos/K4VhCDL0APg.jpg" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Nordschleife trackday with viewers, come join!</span><span class="vid-meta">Streamed 8 Dec</span></a></li><li class="vid vid-wide"><a href="https://www.youtube.com/watch?v=BkuTcSTbKP0"><span class="vid-thumb"><img src="assets/photos/videos/BkuTcSTbKP0.jpg" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Sim Racing PH GT3 Sprint Weekly at Bahrain, race 2 in Le Mans Ultimate</span><span class="vid-meta">Streamed 5 Dec</span></a></li><li class="vid vid-wide vid-extra"><a href="https://www.youtube.com/watch?v=HXS1uVz1i88"><span class="vid-thumb"><img src="assets/photos/videos/HXS1uVz1i88.jpg" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">One ARCA race in iRacing, then JDM fun races with D. Racing Sims at 9 PM</span><span class="vid-meta">Streamed 4 Dec</span></a></li></ul><a class="vid-all" href="https://www.youtube.com/@michaelvelasquez34/streams">All live streams on YouTube</a></div>
+<div class="vid-panel" data-cat="tutorials"><ul class="vid-row" style="--cols: minmax(0, 5.0625fr) minmax(0, 16fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr)"><li class="vid vid-short"><a href="https://www.youtube.com/shorts/9SdG5HWpQDQ"><span class="vid-thumb"><img src="assets/photos/videos/9SdG5HWpQDQ.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">My Advanced Gamepad Assist settings (Assetto Corsa on a controller)</span><span class="vid-meta">8 Dec</span></a></li><li class="vid vid-wide"><a href="https://www.youtube.com/watch?v=_NydJqqvwPI"><span class="vid-thumb"><img src="assets/photos/videos/_NydJqqvwPI.jpg" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Why oval racing is harder than it looks (iRacing ARCA, Charlotte)</span><span class="vid-meta">5 Dec</span></a></li><li class="vid vid-short"><a href="https://www.youtube.com/shorts/zD272DzIg3c"><span class="vid-thumb"><img src="assets/photos/videos/zD272DzIg3c.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Assetto Corsa on a controller: Advanced Gamepad Assist OFF vs ON (wet Brands Hatch)</span><span class="vid-meta">1 Dec</span></a></li><li class="vid vid-short vid-extra"><a href="https://www.youtube.com/shorts/IvgTwAv-uhA"><span class="vid-thumb"><img src="assets/photos/videos/IvgTwAv-uhA.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Why you&#x27;re understeering (3 reasons)</span><span class="vid-meta">20 Nov</span></a></li></ul><a class="vid-all" href="https://www.youtube.com/@michaelvelasquez34/videos">All videos on YouTube</a></div>
+<div class="vid-panel" data-cat="highlights"><ul class="vid-row" style="--cols: minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr)"><li class="vid vid-short"><a href="https://www.youtube.com/shorts/gLCmU_GS8-M"><span class="vid-thumb"><img src="assets/photos/videos/gLCmU_GS8-M.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Ovals are just left turns? Try it first (iRacing ARCA)</span><span class="vid-meta">6 Dec</span></a></li><li class="vid vid-short"><a href="https://www.youtube.com/shorts/FNZMy357eT8"><span class="vid-thumb"><img src="assets/photos/videos/FNZMy357eT8.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">I&#x27;ve represented the Philippines in sim racing esports, but I grew up on Roblox</span><span class="vid-meta">3 Dec</span></a></li><li class="vid vid-short"><a href="https://www.youtube.com/shorts/SLyCwtxLrt8"><span class="vid-thumb"><img src="assets/photos/videos/SLyCwtxLrt8.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Door to door, then three wide into Turn 1 at Fuji (iRacing Porsche Cup)</span><span class="vid-meta">2 Dec</span></a></li><li class="vid vid-short"><a href="https://www.youtube.com/shorts/a_cGSXp3Wrs"><span class="vid-thumb"><img src="assets/photos/videos/a_cGSXp3Wrs.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Skipped qualifying and still finished P2 at Charlotte (iRacing)</span><span class="vid-meta">29 Nov</span></a></li><li class="vid vid-short vid-extra"><a href="https://www.youtube.com/shorts/ulzdVAtUPyc"><span class="vid-thumb"><img src="assets/photos/videos/ulzdVAtUPyc.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="vid-title">Side by side with Cooper Prout at Fuji (PESC Asia-Pacific)</span><span class="vid-meta">28 Nov</span></a></li></ul><a class="vid-all" href="https://www.youtube.com/@michaelvelasquez34/shorts">All Shorts on YouTube</a></div>
+<!-- videos:end -->
+    </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -1443,19 +1481,40 @@
 <!-- BODY-END -->
 <script>
 (function () {
-  // the weekly stream: Tuesdays 7:30 PM Philippine time (UTC+8); skipped Tuesdays go in SKIP
-  var SKIP = ["2026-12-29"];
+  // Videos tabs: one kind of video at a time
+  var tabs = [].slice.call(document.querySelectorAll(".vid-tabs button"));
+  var panels = [].slice.call(document.querySelectorAll(".vid-panel"));
+  function show(cat) {
+    tabs.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === cat ? "true" : "false"); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute("data-cat") !== cat; });
+  }
+  tabs.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-cat")); }); });
+  if (tabs.length) show(tabs[0].getAttribute("data-cat"));
+})();
+</script>
+<script>
+(function () {
+  // weekly streams, Philippine time (UTC+8): Tuesday 7:30 PM, Friday 9 PM DRS races from 11 Dec.
+  // dates with no stream go in SKIP (Christmas break 21 Dec to 4 Jan)
+  var SKIP = ["2026-12-22", "2026-12-25", "2026-12-29", "2027-01-01"];
+  var SLOTS = [
+    { day: 2, from: "", over: 22, what: "Live stream at 7:30 PM, Philippine time" },
+    { day: 5, from: "2026-12-11", over: 23, what: "Friday fun races with DRS in Assetto Corsa at 9 PM, Philippine time" }
+  ];
   var when = document.getElementById("stream-when");
+  var what = document.getElementById("stream-what");
   if (!when) return;
   var ph = new Date(Date.now() + 8 * 3600000);              // Philippine clock, read with getUTC*
   var DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function iso(d) { return d.toISOString().slice(0, 10); }
-  for (var i = 0; i < 21; i++) {
+  for (var i = 0; i < 28; i++) {
     var d = new Date(Date.UTC(ph.getUTCFullYear(), ph.getUTCMonth(), ph.getUTCDate() + i));
-    if (d.getUTCDay() !== 2 || SKIP.indexOf(iso(d)) !== -1) continue;
-    if (i === 0 && ph.getUTCHours() >= 22) continue;        // tonight's stream is over
-    when.textContent = i === 0 ? "Tonight" : i === 1 ? "Tomorrow" : DAY[2] + " " + d.getUTCDate() + " " + MON[d.getUTCMonth()];
+    var s = SLOTS.filter(function (s) { return s.day === d.getUTCDay() && iso(d) >= s.from; })[0];
+    if (!s || SKIP.indexOf(iso(d)) !== -1) continue;
+    if (i === 0 && ph.getUTCHours() >= s.over) continue;    // tonight's stream is over
+    when.textContent = i === 0 ? "Tonight" : i === 1 ? "Tomorrow" : DAY[s.day] + " " + d.getUTCDate() + " " + MON[d.getUTCMonth()];
+    if (what) what.textContent = s.what;
     return;
   }
 })();

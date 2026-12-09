@@ -1,0 +1,170 @@
+"""Refresh the "Videos" block in index.html from the channel's public YouTube feeds.
+
+usage:  python .github/scripts/update_videos.py [index.html]
+Fills the HTML between <!-- videos:start --> and <!-- videos:end --> and keeps
+assets/photos/videos/ down to the thumbnails the block uses. Hand overrides live in
+.github/scripts/videos.json (exclude ids, force a category).
+Needs Pillow (Shorts thumbnails are centre-cropped to 9:16).
+"""
+import html
+import io
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+THUMBS = ROOT / "assets" / "photos" / "videos"
+CHANNEL = "fSZ56iceI4yobnJ1k7806A"          # UC + this; UULV/UULF/UUSH are YouTube's own lists
+HANDLE = "https://www.youtube.com/@michaelvelasquez34"
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+      "media": "http://search.yahoo.com/mrss/"}
+TUTORIAL = re.compile(r"\b(how to|why|settings?|setup|guide|tips?|assists?|explained|understeer\w*|oversteer\w*|"
+                      r"braking|trail brak\w*)\b", re.I)
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+CATS = [  # key, tab label, how many, "see all" link
+    ("streams", "Live streams", 3, HANDLE + "/streams", "All live streams on YouTube"),
+    ("tutorials", "Tutorials", 4, HANDLE + "/videos", "All videos on YouTube"),
+    ("highlights", "Race moments", 5, HANDLE + "/shorts", "All Shorts on YouTube"),
+]
+
+
+def feed(prefix):
+    url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={prefix}{CHANNEL}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    out = []
+    for e in root.findall("a:entry", NS):
+        stats = e.find("media:group/media:community/media:statistics", NS)
+        out.append(dict(
+            id=e.find("yt:videoId", NS).text,
+            title=e.find("a:title", NS).text or "",
+            published=e.find("a:published", NS).text[:10],
+            views=int(stats.get("views", 0)) if stats is not None else 0,
+            short=prefix == "UUSH",
+            live=prefix == "UULV",
+        ))
+    return out
+
+
+def clean_title(t):
+    t = re.sub(r"\s*#\S+", "", t)                 # hashtags
+    t = re.sub(r"\s*\|\s*[^|]*$", "", t) if "|" in t else t   # "... | Assetto Corsa" tails
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def when(iso):
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    s = f"{d.day} {MON[d.month - 1]}"
+    return s if d.year == datetime.now().year else f"{s} {d.year}"
+
+
+def thumb(v):
+    """Write assets/photos/videos/<id>.jpg once; returns (w, h)."""
+    w, h = (360, 640) if v["short"] else (640, 360)
+    path = THUMBS / f"{v['id']}.jpg"
+    if path.exists():
+        return w, h
+    im = None
+    for name in ("maxresdefault", "hq720", "hqdefault"):
+        try:
+            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{v['id']}/{name}.jpg", timeout=30) as r:
+                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            break
+        except urllib.error.HTTPError:
+            continue
+    if im is None:
+        raise RuntimeError("no thumbnail for " + v["id"])
+    iw, ih = im.size
+    if ih * 16 > iw * 9 + 2:                       # 4:3 hqdefault: drop the letterbox bars
+        bar = (ih - iw * 9 // 16) // 2
+        im = im.crop((0, bar, iw, ih - bar))
+        iw, ih = im.size
+    if v["short"]:
+        cw = ih * 9 // 16
+        im = im.crop(((iw - cw) // 2, 0, (iw + cw) // 2, ih))
+    im.resize((w, h), Image.LANCZOS).save(path, quality=82, optimize=True, progressive=True)
+    return w, h
+
+
+def card(v, extra):
+    url = f"https://www.youtube.com/shorts/{v['id']}" if v["short"] else f"https://www.youtube.com/watch?v={v['id']}"
+    w, h = thumb(v)
+    cls = "vid " + ("vid-short" if v["short"] else "vid-wide") + (" vid-extra" if extra else "")
+    meta = ("Streamed " if v["live"] else "") + when(v["published"])
+    return (f'<li class="{cls}"><a href="{url}"><span class="vid-thumb"><img src="assets/photos/videos/{v["id"]}.jpg" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span>'
+            f'</span><span class="vid-title">{html.escape(clean_title(v["title"]))}</span>'
+            f'<span class="vid-meta">{meta}</span></a></li>')
+
+
+def build():
+    cfg = json.loads((Path(__file__).with_name("videos.json")).read_text(encoding="utf-8"))
+    exclude, force = set(cfg.get("exclude", [])), cfg.get("category", {})
+    seen, items = {}, []
+    for prefix in ("UULV", "UULF", "UUSH"):
+        for v in feed(prefix):
+            if v["id"] in exclude or v["id"] in {x["id"] for x in items}:
+                continue
+            key = clean_title(v["title"]).lower()
+            if key in seen:                          # same title twice (re-upload, Short + long): keep most viewed
+                if v["views"] > seen[key]["views"]:
+                    items.remove(seen[key])
+                else:
+                    continue
+            seen[key] = v
+            items.append(v)
+    for v in items:
+        v["cat"] = force.get(v["id"]) or ("streams" if v["live"] else
+                                          "tutorials" if TUTORIAL.search(v["title"]) else "highlights")
+    items.sort(key=lambda v: v["published"], reverse=True)
+
+    tabs, panels = [], []
+    for n, (key, label, count, link, link_text) in enumerate(CATS):
+        picked = [v for v in items if v["cat"] == key][:count]
+        if not picked:
+            continue
+        cols, budget, cards = [], 4, []              # phones: a wide card costs 2 of 4 slots, a Short 1
+        for v in picked:
+            cost = 1 if v["short"] else 2
+            cards.append(card(v, budget < cost))
+            budget -= cost if budget >= cost else 0
+            cols.append("minmax(0, 5.0625fr)" if v["short"] else "minmax(0, 16fr)")
+        first = not tabs
+        tabs.append(f'<button type="button" data-cat="{key}" aria-pressed="{"true" if first else "false"}">{label}</button>')
+        panels.append(f'<div class="vid-panel" data-cat="{key}"><ul class="vid-row" style="--cols: {" ".join(cols)}">'
+                      + "".join(cards) + f'</ul><a class="vid-all" href="{link}">{link_text}</a></div>')
+
+    used = set(re.findall(r'assets/photos/videos/([\w-]+\.jpg)', "".join(panels)))
+    for f in THUMBS.glob("*.jpg"):
+        if f.name not in used:
+            f.unlink()
+    return ('<div class="vid-tabs" role="group" aria-label="Kind of video">' + "".join(tabs) + "</div>\n"
+            + "\n".join(panels))
+
+
+def main():
+    page = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
+    THUMBS.mkdir(parents=True, exist_ok=True)
+    src = page.read_text(encoding="utf-8")
+    a, b = "<!-- videos:start -->", "<!-- videos:end -->"
+    assert src.count(a) == 1 and src.count(b) == 1, "markers missing"
+    i, j = src.index(a) + len(a), src.index(b)
+    new = src[:i] + "\n" + build() + "\n" + src[j:]
+    if new != src:
+        page.write_text(new, encoding="utf-8")
+        print("updated", page)
+    else:
+        print("no change")
+
+
+if __name__ == "__main__":
+    main()
