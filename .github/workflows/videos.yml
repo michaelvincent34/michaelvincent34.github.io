@@ -2,7 +2,7 @@ name: Refresh videos
 
 on:
   schedule:
-    - cron: "0 22,4,10,16 * * *"   # 6 AM, 12 PM, 6 PM and 12 AM Philippine time
+    - cron: "17 22,4,10,16 * * *"   # about 6 AM, 12 PM, 6 PM and 12 AM Philippine time (off the busy :00)
   workflow_dispatch:
 
 permissions:
