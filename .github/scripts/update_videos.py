@@ -27,6 +27,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
       "media": "http://search.yahoo.com/mrss/"}
 TUTORIAL = re.compile(r"\b(how to|why|settings?|setup|guide|tips?|assists?|explained|understeer\w*|oversteer\w*|"
                       r"braking|trail brak\w*)\b", re.I)
+STREAM = re.compile(r"\b(full stream|stream vod|vod|livestream|live stream)\b", re.I)   # stream uploads that are not YouTube lives
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 CATS = [  # key, tab label, how many, "see all" link
@@ -123,7 +124,7 @@ def build():
             seen[key] = v
             items.append(v)
     for v in items:
-        v["cat"] = force.get(v["id"]) or ("streams" if v["live"] else
+        v["cat"] = force.get(v["id"]) or ("streams" if v["live"] or STREAM.search(v["title"]) else
                                           "tutorials" if TUTORIAL.search(v["title"]) else "highlights")
     items.sort(key=lambda v: v["published"], reverse=True)
 
