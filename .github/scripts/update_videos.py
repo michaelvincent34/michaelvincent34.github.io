@@ -26,6 +26,7 @@ CHANNEL = "fSZ56iceI4yobnJ1k7806A"          # UC + this; UULV/UULF/UUSH are YouT
 HANDLE = "https://www.youtube.com/@michaelvelasquez34"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
+TEST = re.compile(r"\b(benchmarks?|fps|frame ?times?|cpu|gpu|ryzen|radeon|geforce|nvidia|intel)\b", re.I)   # benchmark series
 TUTORIAL = re.compile(r"\b(how to|why|settings?|setup|guide|tips?|assists?|explained|understeer\w*|oversteer\w*|"
                       r"braking|trail brak\w*)\b", re.I)
 STREAM = re.compile(r"\b(full stream|stream vod|vod|livestream|live stream)\b", re.I)   # stream uploads that are not YouTube lives
@@ -34,6 +35,7 @@ MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "No
 CATS = [  # key, tab label, how many, "see all" link
     ("streams", "Live streams", 3, HANDLE + "/streams", "All live streams on YouTube"),
     ("tutorials", "Tutorials", 4, HANDLE + "/videos", "All videos on YouTube"),
+    ("tests", "Tests", 4, HANDLE + "/search?query=benchmark", "All tests on YouTube"),
     ("highlights", "Race moments", 5, HANDLE + "/shorts", "All Shorts on YouTube"),
 ]
 
@@ -146,6 +148,7 @@ def build():
             items.append(v)
     for v in items:
         v["cat"] = force.get(v["id"]) or ("streams" if v["live"] or STREAM.search(v["title"]) else
+                                          "tests" if TEST.search(v["title"]) else
                                           "tutorials" if TUTORIAL.search(v["title"]) else "highlights")
     items.sort(key=lambda v: v["published"], reverse=True)
 
@@ -165,6 +168,9 @@ def build():
             cols.append("minmax(0, 5.0625fr)" if v["short"] else "minmax(0, 16fr)")
         if not cards:
             continue
+        fr = sum(5.0625 if "5.0625" in c else 16 for c in cols)
+        if fr < 48:                                  # few cards: keep them the size of a 3-stream row
+            cols.append(f"minmax(0, {48 - fr:g}fr)")
         first = not tabs
         tabs.append(f'<button type="button" data-cat="{key}" aria-pressed="{"true" if first else "false"}">{label}</button>')
         panels.append(f'<div class="vid-panel" data-cat="{key}"><ul class="vid-row" style="--cols: {" ".join(cols)}">'
