@@ -11,6 +11,7 @@ import io
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,11 +38,32 @@ CATS = [  # key, tab label, how many, "see all" link
 ]
 
 
+def get(url, tries=4):
+    """GET with retries: YouTube's feeds now and then answer 5xx, 429 or time out."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404 or n == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if n == tries - 1:
+                raise
+        time.sleep(10 * (n + 1))
+
+
+class FeedDown(Exception):
+    pass
+
+
 def feed(prefix):
     url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={prefix}{CHANNEL}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+    try:
+        root = ET.fromstring(get(url))
+    except (urllib.error.URLError, TimeoutError, ConnectionError, ET.ParseError) as e:
+        raise FeedDown(f"{prefix} feed: {e}") from e
     out = []
     for e in root.findall("a:entry", NS):
         stats = e.find("media:group/media:community/media:statistics", NS)
@@ -77,10 +99,9 @@ def thumb(v):
     im = None
     for name in ("maxresdefault", "hq720", "hqdefault"):
         try:
-            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{v['id']}/{name}.jpg", timeout=30) as r:
-                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            im = Image.open(io.BytesIO(get(f"https://i.ytimg.com/vi/{v['id']}/{name}.jpg"))).convert("RGB")
             break
-        except urllib.error.HTTPError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
             continue
     if im is None:
         raise RuntimeError("no thumbnail for " + v["id"])
@@ -130,15 +151,20 @@ def build():
 
     tabs, panels = [], []
     for n, (key, label, count, link, link_text) in enumerate(CATS):
-        picked = [v for v in items if v["cat"] == key][:count]
-        if not picked:
-            continue
         cols, budget, cards = [], 4, []              # phones: a wide card costs 2 of 4 slots, a Short 1
-        for v in picked:
+        for v in (v for v in items if v["cat"] == key):
+            if len(cards) == count:
+                break
             cost = 1 if v["short"] else 2
-            cards.append(card(v, budget < cost))
+            try:
+                cards.append(card(v, budget < cost))
+            except RuntimeError as e:                # no thumbnail yet: skip this video, take the next
+                print("skipped:", e)
+                continue
             budget -= cost if budget >= cost else 0
             cols.append("minmax(0, 5.0625fr)" if v["short"] else "minmax(0, 16fr)")
+        if not cards:
+            continue
         first = not tabs
         tabs.append(f'<button type="button" data-cat="{key}" aria-pressed="{"true" if first else "false"}">{label}</button>')
         panels.append(f'<div class="vid-panel" data-cat="{key}"><ul class="vid-row" style="--cols: {" ".join(cols)}">'
@@ -159,7 +185,12 @@ def main():
     a, b = "<!-- videos:start -->", "<!-- videos:end -->"
     assert src.count(a) == 1 and src.count(b) == 1, "markers missing"
     i, j = src.index(a) + len(a), src.index(b)
-    new = src[:i] + "\n" + build() + "\n" + src[j:]
+    try:
+        block = build()
+    except FeedDown as e:                            # YouTube down: keep the site as it is, try next run
+        print("YouTube feed unavailable, nothing changed:", e)
+        return
+    new = src[:i] + "\n" + block + "\n" + src[j:]
     if new != src:
         page.write_text(new, encoding="utf-8")
         print("updated", page)
