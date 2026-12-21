@@ -1,0 +1,6 @@
+---
+import sections from "../data/sections.json";
+---
+<nav class="marks" id="marks" aria-label="Page sections">
+  {sections.map((s) => <a href={`#${s.id}`}><span>{s.label}</span></a>)}
+</nav>

@@ -1,0 +1,194 @@
+{
+  "tabs": [
+    {
+      "key": "streams",
+      "label": "Live streams"
+    },
+    {
+      "key": "tutorials",
+      "label": "Tutorials"
+    },
+    {
+      "key": "tests",
+      "label": "Tests"
+    },
+    {
+      "key": "highlights",
+      "label": "Race moments"
+    }
+  ],
+  "panels": [
+    {
+      "key": "streams",
+      "cols": "minmax(0, 16fr) minmax(0, 16fr) minmax(0, 16fr)",
+      "cards": [
+        {
+          "short": false,
+          "extra": false,
+          "url": "https://www.youtube.com/watch?v=LheeJTqFZcc",
+          "img": "assets/photos/videos/LheeJTqFZcc.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "NASCAR at Le Mans with Sim Racing PH",
+          "meta": "Streamed 21 Dec"
+        },
+        {
+          "short": false,
+          "extra": false,
+          "url": "https://www.youtube.com/watch?v=9Obx0wWbkrA",
+          "img": "assets/photos/videos/9Obx0wWbkrA.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "We DNF'd, So We're Running 6 Hours Again",
+          "meta": "Streamed 20 Dec"
+        },
+        {
+          "short": false,
+          "extra": true,
+          "url": "https://www.youtube.com/watch?v=FNFPKn6OVHs",
+          "img": "assets/photos/videos/FNFPKn6OVHs.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "6 Hours at The Glen with Russel Reyes",
+          "meta": "Streamed 19 Dec"
+        }
+      ],
+      "link": "https://www.youtube.com/@michaelvelasquez34/streams",
+      "linkText": "All live streams on YouTube"
+    },
+    {
+      "key": "tutorials",
+      "cols": "minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 16fr) minmax(0, 16fr) minmax(0, 5.875fr)",
+      "cards": [
+        {
+          "short": true,
+          "extra": false,
+          "url": "https://www.youtube.com/shorts/XfBL8nsg6Bw",
+          "img": "assets/photos/videos/XfBL8nsg6Bw.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "Why my hypercar kept spinning (Le Mans Ultimate)",
+          "meta": "12 Dec"
+        },
+        {
+          "short": true,
+          "extra": false,
+          "url": "https://www.youtube.com/shorts/9SdG5HWpQDQ",
+          "img": "assets/photos/videos/9SdG5HWpQDQ.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "My Advanced Gamepad Assist settings (Assetto Corsa on a controller)",
+          "meta": "8 Dec"
+        },
+        {
+          "short": false,
+          "extra": false,
+          "url": "https://www.youtube.com/watch?v=_NydJqqvwPI",
+          "img": "assets/photos/videos/_NydJqqvwPI.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "Why oval racing is harder than it looks (iRacing ARCA, Charlotte)",
+          "meta": "5 Dec"
+        },
+        {
+          "short": false,
+          "extra": true,
+          "url": "https://www.youtube.com/watch?v=YQ21_CZ4HDY",
+          "img": "assets/photos/videos/YQ21_CZ4HDY.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "Improved Controller Settings for Le Mans Ultimate",
+          "meta": "3 Dec 2025"
+        }
+      ],
+      "link": "https://www.youtube.com/@michaelvelasquez34/videos",
+      "linkText": "All videos on YouTube"
+    },
+    {
+      "key": "tests",
+      "cols": "minmax(0, 16fr) minmax(0, 5.0625fr) minmax(0, 26.9375fr)",
+      "cards": [
+        {
+          "short": false,
+          "extra": false,
+          "url": "https://www.youtube.com/watch?v=3eiJZKPmm3U",
+          "img": "assets/photos/videos/3eiJZKPmm3U.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "Ryzen 5 5600 vs 5600X3D in iRacing: Real Race CPU Benchmark",
+          "meta": "14 Dec"
+        },
+        {
+          "short": true,
+          "extra": false,
+          "url": "https://www.youtube.com/shorts/zTvd7mXKryo",
+          "img": "assets/photos/videos/zTvd7mXKryo.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "Ryzen 5 5600 vs 5600X3D in iRacing (same race start)",
+          "meta": "14 Dec"
+        }
+      ],
+      "link": "https://www.youtube.com/@michaelvelasquez34/search?query=benchmark",
+      "linkText": "All tests on YouTube"
+    },
+    {
+      "key": "highlights",
+      "cols": "minmax(0, 16fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 5.0625fr) minmax(0, 16fr) minmax(0, 0.8125fr)",
+      "cards": [
+        {
+          "short": false,
+          "extra": false,
+          "url": "https://www.youtube.com/watch?v=hyHhdlmB2Pw",
+          "img": "assets/photos/videos/hyHhdlmB2Pw.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "Can I reach 5K iRating in one night?",
+          "meta": "21 Dec"
+        },
+        {
+          "short": true,
+          "extra": false,
+          "url": "https://www.youtube.com/shorts/hkFGQ15tf6w",
+          "img": "assets/photos/videos/hkFGQ15tf6w.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "62 points from 5K iRating with one race left",
+          "meta": "21 Dec"
+        },
+        {
+          "short": true,
+          "extra": false,
+          "url": "https://www.youtube.com/shorts/fgrUB6r1bnA",
+          "img": "assets/photos/videos/fgrUB6r1bnA.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "iRacing on a controller: MX5 at Oulton Park (May 2023)",
+          "meta": "20 Dec"
+        },
+        {
+          "short": true,
+          "extra": true,
+          "url": "https://www.youtube.com/shorts/e7syNJzMP5A",
+          "img": "assets/photos/videos/e7syNJzMP5A.jpg",
+          "w": 360,
+          "h": 640,
+          "title": "P2 hit the wall. 2 laps later... revenge?",
+          "meta": "19 Dec"
+        },
+        {
+          "short": false,
+          "extra": true,
+          "url": "https://www.youtube.com/watch?v=HQtU0Fz88Yc",
+          "img": "assets/photos/videos/HQtU0Fz88Yc.jpg",
+          "w": 640,
+          "h": 360,
+          "title": "iRacing on a controller: MX5 at Oulton Park, 1:51.552",
+          "meta": "18 Dec"
+        }
+      ],
+      "link": "https://www.youtube.com/@michaelvelasquez34/shorts",
+      "linkText": "All Shorts on YouTube"
+    }
+  ]
+}

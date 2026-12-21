@@ -1,8 +1,9 @@
 """Refresh the "Videos" block in index.html from the channel's public YouTube feeds.
 
-usage:  python .github/scripts/update_videos.py [index.html]
-Fills the HTML between <!-- videos:start --> and <!-- videos:end --> and keeps
-assets/photos/videos/ down to the thumbnails the block uses. Hand overrides live in
+usage:  python .github/scripts/update_videos.py [index.html]            (old one-file site)
+        python .github/scripts/update_videos.py --json site/src/data/videos.json --thumbs site/public/assets/photos/videos
+The first fills the HTML between <!-- videos:start --> and <!-- videos:end -->; the second writes the Astro
+site's data file. Both keep the thumbnail folder down to the thumbnails in use. Hand overrides live in
 .github/scripts/videos.json (exclude ids, force a category).
 Needs Pillow (Shorts thumbnails are centre-cropped to 9:16).
 """
@@ -120,17 +121,16 @@ def thumb(v):
 
 
 def card(v, extra):
+    """One video as data; the same dict goes to videos.json (Astro) and to the old index.html block."""
     url = f"https://www.youtube.com/shorts/{v['id']}" if v["short"] else f"https://www.youtube.com/watch?v={v['id']}"
     w, h = thumb(v)
-    cls = "vid " + ("vid-short" if v["short"] else "vid-wide") + (" vid-extra" if extra else "")
-    meta = ("Streamed " if v["live"] else "") + when(v["published"])
-    return (f'<li class="{cls}"><a href="{url}"><span class="vid-thumb"><img src="assets/photos/videos/{v["id"]}.jpg" '
-            f'width="{w}" height="{h}" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span>'
-            f'</span><span class="vid-title">{html.escape(clean_title(v["title"]))}</span>'
-            f'<span class="vid-meta">{meta}</span></a></li>')
+    return {"short": v["short"], "extra": extra, "url": url, "img": f"assets/photos/videos/{v['id']}.jpg",
+            "w": w, "h": h, "title": clean_title(v["title"]),
+            "meta": ("Streamed " if v["live"] else "") + when(v["published"])}
 
 
 def build():
+    """Returns {"tabs": [...], "panels": [...]}, the shape of src/data/videos.json."""
     cfg = json.loads((Path(__file__).with_name("videos.json")).read_text(encoding="utf-8"))
     exclude, force = set(cfg.get("exclude", [])), cfg.get("category", {})
     seen, items = {}, []
@@ -153,7 +153,7 @@ def build():
     items.sort(key=lambda v: v["published"], reverse=True)
 
     tabs, panels = [], []
-    for n, (key, label, count, link, link_text) in enumerate(CATS):
+    for key, label, count, link, link_text in CATS:
         cols, budget, cards = [], 4, []              # phones: a wide card costs 2 of 4 slots, a Short 1
         for v in (v for v in items if v["cat"] == key):
             if len(cards) == count:
@@ -171,37 +171,60 @@ def build():
         fr = sum(5.0625 if "5.0625" in c else 16 for c in cols)
         if fr < 48:                                  # few cards: keep them the size of a 3-stream row
             cols.append(f"minmax(0, {48 - fr:g}fr)")
-        first = not tabs
-        tabs.append(f'<button type="button" data-cat="{key}" aria-pressed="{"true" if first else "false"}">{label}</button>')
-        panels.append(f'<div class="vid-panel" data-cat="{key}"><ul class="vid-row" style="--cols: {" ".join(cols)}">'
-                      + "".join(cards) + f'</ul><a class="vid-all" href="{link}">{link_text}</a></div>')
+        tabs.append({"key": key, "label": label})
+        panels.append({"key": key, "cols": " ".join(cols), "cards": cards, "link": link, "linkText": link_text})
 
-    used = set(re.findall(r'assets/photos/videos/([\w-]+\.jpg)', "".join(panels)))
+    used = {Path(c["img"]).name for p in panels for c in p["cards"]}
     for f in THUMBS.glob("*.jpg"):
         if f.name not in used:
             f.unlink()
-    return ('<div class="vid-tabs" role="group" aria-label="Kind of video">' + "".join(tabs) + "</div>\n"
-            + "\n".join(panels))
+    return {"tabs": tabs, "panels": panels}
+
+
+def render_html(data):
+    """The old one-file site: the block between the videos markers in index.html."""
+    tabs = "".join(f'<button type="button" data-cat="{t["key"]}" aria-pressed="{"true" if i == 0 else "false"}">{t["label"]}</button>'
+                   for i, t in enumerate(data["tabs"]))
+    panels = []
+    for p in data["panels"]:
+        cards = "".join(
+            f'<li class="vid {"vid-short" if c["short"] else "vid-wide"}{" vid-extra" if c["extra"] else ""}"><a href="{c["url"]}">'
+            f'<span class="vid-thumb"><img src="{c["img"]}" width="{c["w"]}" height="{c["h"]}" loading="lazy" decoding="async" alt="">'
+            f'<span class="play" aria-hidden="true"></span></span><span class="vid-title">{html.escape(c["title"])}</span>'
+            f'<span class="vid-meta">{c["meta"]}</span></a></li>' for c in p["cards"])
+        panels.append(f'<div class="vid-panel" data-cat="{p["key"]}"><ul class="vid-row" style="--cols: {p["cols"]}">'
+                      + cards + f'</ul><a class="vid-all" href="{p["link"]}">{p["linkText"]}</a></div>')
+    return '<div class="vid-tabs" role="group" aria-label="Kind of video">' + tabs + "</div>\n" + "\n".join(panels)
+
+
+def write_if_changed(path, text):
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        print("no change")
+    else:
+        path.write_text(text, encoding="utf-8")
+        print("updated", path)
 
 
 def main():
-    page = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
+    global THUMBS
+    args = sys.argv[1:]
+    if "--thumbs" in args:
+        THUMBS = Path(args[args.index("--thumbs") + 1]).resolve()
     THUMBS.mkdir(parents=True, exist_ok=True)
+    try:
+        data = build()
+    except FeedDown as e:                            # YouTube down: keep the site as it is, try next run
+        print("YouTube feed unavailable, nothing changed:", e)
+        return
+    if "--json" in args:                             # Astro site: src/data/videos.json
+        write_if_changed(Path(args[args.index("--json") + 1]), json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        return
+    page = Path(args[0]) if args else ROOT / "index.html"
     src = page.read_text(encoding="utf-8")
     a, b = "<!-- videos:start -->", "<!-- videos:end -->"
     assert src.count(a) == 1 and src.count(b) == 1, "markers missing"
     i, j = src.index(a) + len(a), src.index(b)
-    try:
-        block = build()
-    except FeedDown as e:                            # YouTube down: keep the site as it is, try next run
-        print("YouTube feed unavailable, nothing changed:", e)
-        return
-    new = src[:i] + "\n" + block + "\n" + src[j:]
-    if new != src:
-        page.write_text(new, encoding="utf-8")
-        print("updated", page)
-    else:
-        print("no change")
+    write_if_changed(page, src[:i] + "\n" + render_html(data) + "\n" + src[j:])
 
 
 if __name__ == "__main__":

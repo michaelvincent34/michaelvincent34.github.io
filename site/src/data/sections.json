@@ -1,0 +1,30 @@
+[
+  {
+    "id": "about",
+    "label": "About"
+  },
+  {
+    "id": "season",
+    "label": "2026"
+  },
+  {
+    "id": "results",
+    "label": "Results"
+  },
+  {
+    "id": "coaching",
+    "label": "Coaching"
+  },
+  {
+    "id": "rig",
+    "label": "Rig"
+  },
+  {
+    "id": "channels",
+    "label": "Channels"
+  },
+  {
+    "id": "contact",
+    "label": "Contact"
+  }
+]

@@ -1,0 +1,225 @@
+{
+  "highlights": [
+    {
+      "when": "Nov 2026",
+      "res": "P2",
+      "what": "TGR Asia eSports GT Championship, team championship",
+      "how": "Team Philippines finished second in Asia, and he finished 8th of 15 drivers in his first Asia finals.",
+      "win": false
+    },
+    {
+      "when": "Oct 2026",
+      "res": "P7",
+      "what": "Asia Pacific Motorsport Championship, both grand finals",
+      "how": "He reached the ten-driver grand final in both Assetto Corsa and iRacing for the Philippine team.",
+      "win": false
+    },
+    {
+      "when": "Sep 2026",
+      "res": "P1",
+      "what": "TGR Philippines eSports GT Championship finals, Race 2",
+      "how": "He led all ten laps on dirt at Sardegna in the GR Yaris.",
+      "win": true
+    },
+    {
+      "when": "Oct 2025",
+      "res": "P1",
+      "what": "TGR Philippines eSports GT Championship finals, Race 3",
+      "how": "He won at Spa in the GR010 Hybrid with a pass on the last lap.",
+      "win": true
+    }
+  ],
+  "years": [
+    {
+      "year": 2026,
+      "older": false,
+      "entries": [
+        {
+          "res": "P2",
+          "ev": "TGR Asia eSports GT Championship, team championship",
+          "meta": "Team Philippines in Kuala Lumpur, 15 November, with Michael 8th of 15 in the drivers' championship",
+          "sim": "gt7",
+          "win": false
+        },
+        {
+          "res": "P7",
+          "ev": "Asia Pacific Motorsport Championship, Assetto Corsa grand final",
+          "meta": "Thailand, 24 October, for the Philippine team",
+          "sim": "ac",
+          "win": false
+        },
+        {
+          "res": "P7",
+          "ev": "Asia Pacific Motorsport Championship, iRacing grand final",
+          "meta": "Thailand, 25 October, for the Philippine team",
+          "sim": "iracing",
+          "win": false
+        },
+        {
+          "res": "P1",
+          "ev": "AAP National Esports Championship, Circuit round 1",
+          "meta": "Pro class, Le Mans Ultimate",
+          "sim": "lmu",
+          "win": true
+        },
+        {
+          "res": "P1",
+          "ev": "Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 2",
+          "meta": "GR Yaris on dirt at Sardegna, led all 10 laps",
+          "sim": "gt7",
+          "win": true
+        },
+        {
+          "res": "P2",
+          "ev": "Toyota GAZOO Racing Philippines eSports GT Championship",
+          "meta": "Sporting Class, Gran Turismo 7, third highest scorer across both classes",
+          "sim": "gt7",
+          "win": false
+        },
+        {
+          "res": "P2",
+          "ev": "eRacingGP Endurance Edition",
+          "meta": "Pro class, Ferrari 296 GT3",
+          "sim": "acc",
+          "win": false
+        },
+        {
+          "res": "Qualifier",
+          "ev": "Porsche Esports Supercup, <span class=\"nw\">Asia-Pacific</span>",
+          "meta": "Live on the iRacing broadcast",
+          "sim": "iracing",
+          "win": false
+        },
+        {
+          "res": "Qualifier",
+          "ev": "Ferrari Esports, <span class=\"nw\">Asia-Pacific</span>",
+          "meta": null,
+          "sim": "",
+          "win": false
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "older": true,
+      "entries": [
+        {
+          "res": "P1",
+          "ev": "ZigWheels Ignition Z, Monza Barcade",
+          "meta": "<a href=\"https://www.zigwheels.ph/car-news/zigwheels-phs-premiere-ignition-z-sim-racing-event-a-huge-success\">Zigwheels PH report</a>",
+          "sim": "",
+          "win": true
+        },
+        {
+          "res": "P1",
+          "ev": "Toyota GAZOO Racing Philippines eSports GT Championship, finals Race 3",
+          "meta": "GR010 Hybrid at Spa, won on the last lap. <a href=\"https://www.topgear.com.ph/news/racing-news/toyota-esports-gt-championship-ph-2025-winners-a2578-20251027\">Top Gear Philippines report</a>",
+          "sim": "gt7",
+          "win": true
+        },
+        {
+          "res": "P4",
+          "ev": "Toyota GAZOO Racing Philippines eSports GT Championship",
+          "meta": "Grand final, half a point off third",
+          "sim": "gt7",
+          "win": false
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "older": true,
+      "entries": [
+        {
+          "res": "Champion",
+          "ev": "SimRacingPH SUPERCUP GR86xVVTI",
+          "meta": "Pro class",
+          "sim": "",
+          "win": true
+        },
+        {
+          "res": "Champion",
+          "ev": "SimRacingPH BTCC",
+          "meta": "Pro class, on a controller",
+          "sim": "",
+          "win": true
+        },
+        {
+          "res": "Champion",
+          "ev": "D4 Graffixx Radical Series",
+          "meta": "Pro class, on a controller",
+          "sim": "",
+          "win": true
+        },
+        {
+          "res": "P2",
+          "ev": "SimRacingPH GR86 Cup",
+          "meta": "Pro class",
+          "sim": "",
+          "win": false
+        },
+        {
+          "res": "P2",
+          "ev": "PGDX Sim Racing Championship",
+          "meta": "Overall",
+          "sim": "",
+          "win": false
+        },
+        {
+          "res": "P2",
+          "ev": "AAP Digital Rally Championship",
+          "meta": "AM class",
+          "sim": "",
+          "win": false
+        },
+        {
+          "res": "P3",
+          "ev": "SimRacingPH VTEC Cup",
+          "meta": "Pro class, on a controller",
+          "sim": "",
+          "win": false
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "older": true,
+      "entries": [
+        {
+          "res": "P7",
+          "ev": "Permobil Donington Park 8 Hours",
+          "meta": "Pro-Am",
+          "sim": "",
+          "win": false
+        },
+        {
+          "res": "P10",
+          "ev": "Permobil Imola 10 Hours",
+          "meta": "Pro-Am",
+          "sim": "",
+          "win": false
+        },
+        {
+          "res": "P8",
+          "ev": "Logitech G Challenge",
+          "meta": "Split 4, 2022-23 season",
+          "sim": "iracing",
+          "win": false
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "older": true,
+      "entries": [
+        {
+          "res": "Champion",
+          "ev": "Bravo rFactor F1 League, Season 1",
+          "meta": "On a Logitech Wingman Formula Force GP wheel",
+          "sim": "rfactor",
+          "win": true
+        }
+      ]
+    }
+  ]
+}

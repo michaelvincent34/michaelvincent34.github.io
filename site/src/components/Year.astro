@@ -1,0 +1,11 @@
+---
+const { y } = Astro.props;
+---
+<div class="year">
+  <h3 class="year-label">{y.year}</h3>
+  <ul class="entries">
+    {y.entries.map((e) => (
+      <li class={e.win ? "entry win" : "entry"} data-sim={e.sim}><span class="res">{e.res}</span><span class="ev" set:html={e.ev} />{e.meta != null && <span class="meta" set:html={e.meta} />}</li>
+    ))}
+  </ul>
+</div>

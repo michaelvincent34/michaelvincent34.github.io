@@ -1,0 +1,36 @@
+---
+import Year from "./Year.astro";
+import results from "../data/results.json";
+const recent = results.years.filter((y) => !y.older);
+const older = results.years.filter((y) => y.older);
+---
+<section class="results wrap" id="results" aria-labelledby="results-title">
+    <div class="results-head">
+      <h2 id="results-title">Results since 2015</h2>
+    </div>
+    <div class="sim-filter" role="group" aria-label="Show results from one game">
+      <button type="button" aria-pressed="true" data-sim="">All</button>
+      <button type="button" aria-pressed="false" data-sim="iracing">iRacing</button>
+      <button type="button" aria-pressed="false" data-sim="ac">Assetto Corsa</button>
+      <button type="button" aria-pressed="false" data-sim="acc">Assetto Corsa Competizione</button>
+      <button type="button" aria-pressed="false" data-sim="gt7">Gran Turismo 7</button>
+      <button type="button" aria-pressed="false" data-sim="lmu">Le Mans Ultimate</button>
+    </div>
+
+    <ol class="highlights" aria-label="Highlights">
+  {results.highlights.map((h) => (
+    <li class={h.win ? "win" : undefined}>
+      <span class="hl-when">{h.when}</span>
+      <span class="hl-res">{h.res}</span>
+      <span class="hl-what">{h.what}</span>
+      <span class="hl-how">{h.how}</span>
+    </li>
+  ))}
+</ol>
+{recent.map((y) => <Year y={y} />)}
+<details class="older">
+  <summary><span class="more">Show all years</span><span class="less">Show fewer years</span></summary>
+  {older.map((y) => <Year y={y} />)}
+</details>
+</section>
+

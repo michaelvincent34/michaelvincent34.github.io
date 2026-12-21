@@ -1,0 +1,11 @@
+---
+import videos from "../data/videos.json";
+---
+<div class="vid-tabs" role="group" aria-label="Kind of video">{videos.tabs.map((t, i) => (
+  <button type="button" data-cat={t.key} aria-pressed={i === 0 ? "true" : "false"}>{t.label}</button>
+))}</div>
+{videos.panels.map((p) => (
+  <div class="vid-panel" data-cat={p.key}><ul class="vid-row" style={`--cols: ${p.cols}`}>{p.cards.map((c) => (
+    <li class={`vid ${c.short ? "vid-short" : "vid-wide"}${c.extra ? " vid-extra" : ""}`}><a href={c.url}><span class="vid-thumb"><img src={c.img} width={c.w} height={c.h} loading="lazy" decoding="async" alt="" /><span class="play" aria-hidden="true"></span></span><span class="vid-title">{c.title}</span><span class="vid-meta">{c.meta}</span></a></li>
+  ))}</ul><a class="vid-all" href={p.link}>{p.linkText}</a></div>
+))}

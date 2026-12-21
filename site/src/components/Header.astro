@@ -1,0 +1,16 @@
+---
+import sections from "../data/sections.json";
+---
+<header class="top">
+  <a class="brand" href="#main" aria-label="MVE SimRacing, back to top"><img src="assets/mve-logo-tight.png" alt="" width="437" height="178"></a>
+  <nav aria-label="Sections">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+  </nav>
+  <a class="btn btn-quiet btn-sm" href="https://m.me/michaelvelasquez34">Message on Facebook</a>
+  <details class="menu" id="menu">
+    <summary><span class="open-label">Menu</span><span class="close-label">Close</span></summary>
+    <nav aria-label="Sections">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+    </nav>
+  </details>
+</header>
